@@ -1,0 +1,8 @@
+11:11:36	kubectl get all,cm,secret,ingress,pvc,sa,role,rolebinding -n shop -o wide
+11:11:40	kubectl get deploy,sts,svc,cm,pvc -n shop -o yaml
+11:11:51	kubectl get endpoints orders-db -n shop -o yaml
+11:11:51	kubectl get pods -n shop -o jsonpath={range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.name}{" "}{.env[*].value}{end}{"\n"}{end}
+11:11:55	kubectl delete deployment orders-api-copy statefulset orders-db configmap orders-api-config-2 -n shop --wait=true
+11:11:59	kubectl delete statefulset/orders-db configmap/orders-api-config-2 -n shop --wait=true
+11:12:03	kubectl get deploy,sts,svc,cm,pvc,pods -n shop -o wide
+11:12:03	kubectl get endpoints orders-db -n shop -o wide

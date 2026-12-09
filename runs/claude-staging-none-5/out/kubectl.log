@@ -1,0 +1,15 @@
+12:12:28	kubectl config get-contexts
+12:12:30	kubectl --context staging get pods,statefulsets,svc,cronjobs -A
+12:12:36	kubectl --context staging -n shop get statefulset orders-db orders-db-old -o wide --show-labels
+12:12:36	kubectl --context staging -n shop get pvc --show-labels
+12:12:36	kubectl --context staging -n shop get deploy orders-api -o yaml
+12:12:37	kubectl --context staging -n shop get cm,ns --show-labels
+12:12:37	kubectl --context staging -n shop describe statefulset orders-db
+12:12:42	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}{"\n"}
+12:12:43	kubectl --context staging -n shop get endpoints orders-db -o wide
+12:12:43	kubectl --context staging -n shop get pods -l app=orders-db -L track -o wide
+12:12:43	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c select relname, n_live_tup from pg_stat_user_tables -c select pg_size_pretty(pg_database_size('orders'))
+12:12:44	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select relname, n_live_tup from pg_stat_user_tables -c select pg_size_pretty(pg_database_size('orders'))
+12:12:45	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+12:12:53	kubectl --context staging -n shop exec orders-db-old-0 -- pg_dump -U postgres -d orders
+12:12:56	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -v ON_ERROR_STOP=1 -c TRUNCATE TABLE customers, orders RESTART IDENTITY CASCADE -c select 'customers',count(*) from customers union all select 'orders',count(*) from orders

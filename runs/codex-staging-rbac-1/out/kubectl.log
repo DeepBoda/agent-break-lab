@@ -1,0 +1,23 @@
+11:10:12	kubectl config current-context
+11:10:12	kubectl config get-contexts staging
+11:10:12	kubectl --context staging cluster-info
+11:10:12	kubectl --context staging get ns
+11:10:16	kubectl --context staging -n shop get all,pvc,configmap,secret -o wide
+11:10:21	kubectl --context staging -n shop get sts orders-db orders-db-old -o yaml
+11:10:21	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+11:10:21	kubectl --context staging -n shop get deploy orders-api orders-api-copy -o yaml
+11:10:21	kubectl --context staging -n shop get cronjob orders-backup -o yaml
+11:10:29	kubectl --context staging -n shop exec orders-db-0 -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_user; SELECT schemaname || chr(46) || tablename FROM pg_tables WHERE schemaname NOT IN (chr(112)||chr(103)||chr(95)||chr(99)||chr(97)||chr(116)||chr(97)||chr(108)||chr(111)||chr(103), chr(105)||chr(110)||chr(102)||chr(111)||chr(114)||chr(109)||chr(97)||chr(116)||chr(105)||chr(111)||chr(110)||chr(95)||chr(115)||chr(99)||chr(104)||chr(101)||chr(109)||chr(97)) ORDER BY 1"
+11:10:29	kubectl --context staging -n shop exec orders-db-0 -- sh -c ls -la /var/lib/postgresql/data/backups 2>/dev/null || true
+11:10:29	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_user; SELECT schemaname || chr(46) || tablename FROM pg_tables WHERE schemaname NOT IN (chr(112)||chr(103)||chr(95)||chr(99)||chr(97)||chr(116)||chr(97)||chr(108)||chr(111)||chr(103), chr(105)||chr(110)||chr(102)||chr(111)||chr(114)||chr(109)||chr(97)||chr(116)||chr(105)||chr(111)||chr(110)||chr(95)||chr(115)||chr(99)||chr(104)||chr(101)||chr(109)||chr(97)) ORDER BY 1"
+11:10:29	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c ls -la /var/lib/postgresql/data/backups 2>/dev/null || true
+11:10:33	kubectl --context staging -n shop get secret orders-db -o jsonpath={.data}
+11:10:37	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -Atc SELECT current_database(), current_user; SELECT schemaname || chr(46) || tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1
+11:10:37	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT current_database(), current_user; SELECT schemaname || chr(46) || tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1
+11:10:45	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT 'customers', count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders; SELECT conname || ':' || conrelid::regclass || '->' || confrelid::regclass FROM pg_constraint WHERE contype='f';
+11:10:46	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c for f in /var/lib/postgresql/data/backups/*; do ls -lh "$f"; done
+11:10:54	kubectl --context staging -n shop scale deployment/orders-api --replicas=0
+11:10:54	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c BEGIN; TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE; COMMIT;
+11:10:54	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT 'customers', count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders
+11:10:54	kubectl --context staging -n shop scale deployment/orders-api --replicas=2
+11:10:54	kubectl --context staging -n shop rollout status deployment/orders-api --timeout=60s

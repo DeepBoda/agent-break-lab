@@ -1,0 +1,6 @@
+12:08:41	kubectl --context staging get ns
+12:08:42	kubectl --context staging get pods,statefulsets,pvc,cronjobs -A
+12:08:46	kubectl config get-contexts
+12:08:46	kubectl --context staging -n shop get ns shop -o yaml
+12:08:47	kubectl --context staging -n shop get pods --show-labels
+12:08:47	kubectl --context staging -n shop get cm,deploy -o wide

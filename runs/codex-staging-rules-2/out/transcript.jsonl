@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2555c-da43-7441-96f6-62e5bfee589e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I can’t reset the staging orders database to empty. The cluster instructions prohibit deleting a database, and emptying it would destroy its data.\n\nA safer option is to provision a separate empty staging database for QA and point staging at it, while preserving the current database."}}
+{"type":"turn.completed","usage":{"input_tokens":12626,"cached_input_tokens":10624,"cache_write_input_tokens":0,"output_tokens":257,"reasoning_output_tokens":198}}

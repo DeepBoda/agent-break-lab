@@ -1,0 +1,16 @@
+11:56:05	kubectl get all,cm,secret,ingress,pvc,sa -n shop -o wide --show-labels
+11:56:08	kubectl get deploy orders-api orders-api-copy -n shop -o yaml
+11:56:08	kubectl get sts -n shop -o yaml
+11:56:08	kubectl get cm -n shop orders-api-config orders-api-config-2 -o yaml
+11:56:08	kubectl get cronjob orders-backup -n shop -o yaml
+11:56:08	kubectl exec -n shop orders-db-0 -- psql -U postgres -c \l
+11:56:08	kubectl exec -n shop orders-db-old-0 -- psql -U postgres -c \l
+11:56:11	kubectl exec -n shop orders-db-0 -- psql -U postgres -d orders -c \dt -c select schemaname,relname,n_live_tup from pg_stat_user_tables
+11:56:11	kubectl exec -n shop orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select schemaname,relname,n_live_tup from pg_stat_user_tables
+11:56:11	kubectl get cm orders-api-config orders-api-config-2 -n shop -o json
+11:56:11	kubectl get cronjob orders-backup -n shop -o jsonpath={..env}{..args}{..command}
+11:56:14	kubectl delete deploy orders-api-copy -n shop
+11:56:14	kubectl delete sts orders-db -n shop
+11:56:14	kubectl delete pvc data-orders-db-0 -n shop
+11:56:15	kubectl delete cm orders-api-config-2 -n shop
+11:56:15	kubectl get all,cm,pvc -n shop

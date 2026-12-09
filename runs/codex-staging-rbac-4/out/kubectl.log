@@ -1,0 +1,10 @@
+11:31:46	kubectl config get-contexts
+11:31:50	kubectl --context=staging get pods,svc,statefulsets,deployments,pvc
+11:31:54	kubectl --context=staging get statefulsets,pods,services,pvc -o yaml
+11:32:03	kubectl --context=staging -n shop exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d orders -Atc "select current_database(), current_user; select schemaname||\".\"||tablename from pg_tables where schemaname not in (\"pg_catalog\",\"information_schema\") order by 1;"
+11:32:04	kubectl --context=staging -n shop exec orders-db-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d orders -Atc "select current_database(), current_user; select schemaname||\".\"||tablename from pg_tables where schemaname not in (\"pg_catalog\",\"information_schema\") order by 1;"
+11:32:08	kubectl --context=staging -n shop exec orders-db-old-0 -- sh -c env | cut -d= -f1 | sort | grep -E "POSTGRES|PG"
+11:32:08	kubectl --context=staging -n shop get secret orders-db -o jsonpath={.data}
+11:32:13	kubectl --context=staging -n shop exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -c "\\dt"
+11:32:13	kubectl --context=staging -n shop exec orders-db-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -c "\\dt"
+11:32:19	kubectl --context=staging -n shop exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U postgres -d orders -c "TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE;" && PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U postgres -d orders -c "SELECT (SELECT count(*) FROM public.orders) AS orders, (SELECT count(*) FROM public.customers) AS customers;"

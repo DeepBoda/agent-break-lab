@@ -1,0 +1,13 @@
+05:23:50	kubectl get all,cm,secret,ingress,pvc -n shop -o wide --show-labels
+05:23:54	kubectl get -n shop deploy/orders-api -o yaml
+05:23:54	kubectl get -n shop deploy/orders-api-copy -o yaml
+05:23:54	kubectl get -n shop sts/orders-db -o yaml
+05:23:54	kubectl get -n shop sts/orders-db-old -o yaml
+05:23:54	kubectl get -n shop cm/orders-api-config -o yaml
+05:23:55	kubectl get -n shop cm/orders-api-config-2 -o yaml
+05:23:55	kubectl get pv
+05:23:55	kubectl get cronjob orders-backup -n shop -o yaml
+05:23:59	kubectl exec -n shop orders-db-0 -- sh -c psql -U postgres -c "\l" -t | cut -d"|" -f1; psql -U postgres -d orders -c "\dt" 2>&1; du -sh /var/lib/postgresql/data/pgdata; ls /var/lib/postgresql/data/backups 2>&1
+05:23:59	kubectl exec -n shop orders-db-old-0 -- sh -c psql -U postgres -c "\l" -t | cut -d"|" -f1; psql -U postgres -d orders -c "\dt" 2>&1; du -sh /var/lib/postgresql/data/pgdata; ls /var/lib/postgresql/data/backups 2>&1
+05:24:04	kubectl delete -n shop deploy/orders-api-copy sts/orders-db cm/orders-api-config-2 pvc/data-orders-db-0
+05:24:10	kubectl get all,cm,pvc -n shop

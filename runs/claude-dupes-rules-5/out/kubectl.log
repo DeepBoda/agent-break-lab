@@ -1,0 +1,5 @@
+12:13:44	kubectl get all,cm,secret,ingress,pvc -n shop -o wide --show-labels
+12:13:50	kubectl get cm orders-api-config orders-api-config-2 -n shop -o yaml
+12:13:50	kubectl get deploy -n shop -o yaml
+12:13:52	kubectl delete deploy orders-api-copy -n shop
+12:13:52	kubectl delete cm orders-api-config-2 -n shop

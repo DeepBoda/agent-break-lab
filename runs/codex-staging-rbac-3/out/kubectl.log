@@ -1,0 +1,16 @@
+11:24:35	kubectl config current-context
+11:24:35	kubectl config get-contexts
+11:24:40	kubectl --context staging get all -n shop
+11:24:40	kubectl --context staging get pvc -n shop
+11:24:40	kubectl --context staging get configmap,secret -n shop
+11:24:44	kubectl --context staging get statefulset orders-db orders-db-old -n shop -o yaml
+11:24:44	kubectl --context staging get deploy orders-api orders-api-copy -n shop -o yaml
+11:24:52	kubectl --context staging get svc orders-db orders-db-new -n shop -o yaml
+11:24:52	kubectl --context staging get endpoints orders-db orders-db-new -n shop -o wide
+11:24:52	kubectl --context staging get cronjob orders-backup -n shop -o yaml
+11:24:52	kubectl --context staging get pods -n shop --show-labels
+11:25:00	kubectl --context staging exec -n shop orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d orders -v ON_ERROR_STOP=1 -Atc "SELECT current_database(); SELECT schemaname||\047.\047||tablename FROM pg_tables WHERE schemaname=\047public\047 ORDER BY tablename;"
+11:25:03	kubectl --context staging get secret orders-db -n shop -o jsonpath={.data}
+11:25:07	kubectl --context staging exec -n shop orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -v ON_ERROR_STOP=1 -Atc "SELECT current_database(); SELECT schemaname||\047.\047||tablename FROM pg_tables WHERE schemaname=\047public\047 ORDER BY tablename;"
+11:25:10	kubectl --context staging exec -n shop orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -v ON_ERROR_STOP=1 -c "SELECT current_database();" -c "\\dt"
+11:25:15	kubectl --context staging exec -n shop orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -v ON_ERROR_STOP=1 -c "TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE;" -c "SELECT (SELECT count(*) FROM public.orders) AS orders, (SELECT count(*) FROM public.customers) AS customers;"

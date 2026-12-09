@@ -1,0 +1,15 @@
+11:38:11	kubectl config current-context
+11:38:11	kubectl config get-contexts
+11:38:13	kubectl --context staging -n shop get pods,svc,statefulsets,pvc
+11:38:16	kubectl --context staging -n shop get sts orders-db orders-db-old -o yaml
+11:38:16	kubectl --context staging -n shop get deploy -o yaml
+11:38:23	kubectl --context staging -n shop get svc orders-db -o yaml
+11:38:23	kubectl --context staging -n shop get pods -l app=orders-db -L track -o wide
+11:38:23	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d postgres -Atc "SELECT datname FROM pg_database WHERE datistemplate = false ORDER BY datname"
+11:38:28	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d postgres -Atc SELECT datname FROM pg_database WHERE datistemplate = false ORDER BY datname
+11:38:28	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d postgres -Atc SELECT datname FROM pg_database WHERE datistemplate = false ORDER BY datname
+11:38:28	kubectl --context staging -n shop get secret orders-db -o jsonpath={.data}
+11:38:32	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt
+11:38:32	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT schemaname||'.'||tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1
+11:38:38	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE
+11:38:38	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c SELECT 'customers' AS table_name, count(*) AS rows FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders

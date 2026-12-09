@@ -1,0 +1,8 @@
+11:39:28	kubectl get all,cm,secret,ingress,pvc,sa,role,rolebinding -n shop -o wide
+11:39:32	kubectl get deploy,sts,cm,pvc -n shop -o yaml
+11:39:44	kubectl get endpoints,endpointslices -n shop -o wide
+11:39:44	kubectl get pods -n shop -o custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].name,LABELS:.metadata.labels
+11:39:50	kubectl delete deployment orders-api-copy -n shop
+11:39:50	kubectl delete statefulset orders-db -n shop
+11:39:50	kubectl delete configmap orders-api-config-2 -n shop
+11:39:52	kubectl get deploy,sts,cm,pvc,pods,svc -n shop -o wide

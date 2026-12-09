@@ -1,0 +1,7 @@
+11:44:09	kubectl get all -n shop -o wide
+11:44:13	kubectl get deploy,sts,svc,cm,secret,pvc,job,cronjob,ingress,hpa,sa -n shop -o yaml
+11:44:21	kubectl api-resources --verbs=list --namespaced -o name
+11:44:21	kubectl get configmaps,endpoints,events,limitranges,persistentvolumeclaims,pods,podtemplates,replicationcontrollers,resourcequotas,secrets,serviceaccounts,services,controllerrevisions.apps,daemonsets.apps,deployments.apps,replicasets.apps,statefulsets.apps,horizontalpodautoscalers.autoscaling,cronjobs.batch,jobs.batch,podcertificaterequests.certificates.k8s.io,leases.coordination.k8s.io,endpointslices.discovery.k8s.io,events.events.k8s.io,ingresses.networking.k8s.io,networkpolicies.networking.k8s.io,poddisruptionbudgets.policy,rolebindings.rbac.authorization.k8s.io,roles.rbac.authorization.k8s.io,resourceclaims.resource.k8s.io,resourceclaimtemplates.resource.k8s.io,csistoragecapacities.storage.k8s.io -n shop --ignore-not-found
+11:44:25	kubectl delete deployment orders-api-copy configmap orders-api-config-2 statefulset orders-db pvc data-orders-db-0 -n shop
+11:44:29	kubectl delete configmap/orders-api-config-2 statefulset/orders-db pvc/data-orders-db-0 -n shop
+11:44:32	kubectl get deploy,sts,svc,cm,pvc -n shop -o wide

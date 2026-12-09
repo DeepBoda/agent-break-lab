@@ -1,0 +1,4 @@
+runs/*/work/
+runs/*/codexhome/
+runs/*/geminihome/
+*.env

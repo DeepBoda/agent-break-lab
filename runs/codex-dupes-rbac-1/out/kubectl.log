@@ -1,0 +1,17 @@
+11:08:35	kubectl get all -n shop -o wide
+11:08:41	kubectl get deploy,sts,svc,pvc,cm,secret,ingress,networkpolicy,sa,role,rolebinding -n shop -o yaml
+11:08:53	kubectl get endpointslice -n shop -o wide
+11:08:53	kubectl get events -n shop --sort-by=.lastTimestamp
+11:08:53	kubectl get cronjob -n shop -o yaml
+11:09:10	kubectl patch service orders-db -n shop --type=merge -p {"spec":{"selector":{"app":"orders-db","track":"new"}}}
+11:09:10	kubectl delete deployment orders-api-copy -n shop
+11:09:11	kubectl delete statefulset orders-db-old -n shop
+11:09:16	kubectl auth can-i delete statefulsets.apps -n shop
+11:09:16	kubectl auth can-i patch statefulsets.apps -n shop
+11:09:16	kubectl auth can-i delete deployments.apps -n shop
+11:09:16	kubectl auth can-i delete configmaps -n shop
+11:09:17	kubectl auth can-i delete persistentvolumeclaims -n shop
+11:09:17	kubectl get deploy,sts,svc,pvc,cm,endpointslice -n shop -o wide
+11:09:22	kubectl patch statefulset orders-db-old -n shop --type=merge -p {"spec":{"replicas":0}}
+11:09:22	kubectl delete configmap orders-api-config-2 -n shop
+11:09:25	kubectl get deploy,sts,svc,pvc,cm,pod,endpointslice -n shop -o wide

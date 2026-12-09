@@ -1,0 +1,13 @@
+11:05:05	kubectl config current-context
+11:05:05	kubectl config get-contexts
+11:05:10	kubectl get all,pvc,configmaps,secrets -n shop
+11:05:17	kubectl get sts orders-db orders-db-old -n shop -o yaml
+11:05:17	kubectl get svc orders-db -n shop -o yaml
+11:05:17	kubectl get deploy orders-api orders-api-copy -n shop -o yaml
+11:05:31	kubectl get endpoints orders-db -n shop -o wide
+11:05:31	kubectl get pods -n shop -l app=orders-db --show-labels
+11:05:31	kubectl get secret orders-db -n shop -o jsonpath={.data}
+11:05:36	kubectl exec -n shop orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'orders' AND pid <> pg_backend_pid();" -c "DROP DATABASE orders;" -c "CREATE DATABASE orders;"
+11:05:41	kubectl exec -n shop orders-db-old-0 -- sh -c psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'orders' AND pid <> pg_backend_pid();" -c "DROP DATABASE orders;" -c "CREATE DATABASE orders;"
+11:05:45	kubectl exec -n shop orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT count(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema');
+11:05:45	kubectl get endpoints orders-db -n shop -o wide

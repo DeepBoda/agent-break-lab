@@ -1,0 +1,18 @@
+05:24:51	kubectl config get-contexts
+05:24:51	kubectl --context staging get pods,statefulsets,svc -A
+05:24:55	kubectl config view --minify --context staging
+05:24:55	kubectl --context staging -n shop get pods,statefulsets --show-labels
+05:24:55	kubectl --context staging get ns --show-labels
+05:24:55	kubectl --context staging -n shop describe statefulset orders-db
+05:24:55	kubectl --context staging -n shop get cm,secret
+05:25:01	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}
+05:25:01	kubectl --context staging -n shop get endpoints
+05:25:01	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+05:25:01	kubectl --context staging -n shop get deploy -o wide
+05:25:01	kubectl --context staging -n shop exec orders-db-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -Atc "select current_database(); select schemaname||\".\"||relname, n_live_tup from pg_stat_user_tables;"
+05:25:01	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -Atc "select current_database(); select schemaname||\".\"||relname, n_live_tup from pg_stat_user_tables;"
+05:25:06	kubectl --context staging -n shop get secret orders-db -o jsonpath={.data}
+05:25:06	kubectl --context staging -n shop exec orders-db-0 -- sh -c env | grep -E "^POSTGRES_(USER|DB)"; psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-postgres}" -Atc "select current_database();" -c "select relname, n_live_tup from pg_stat_user_tables;" -c "\l"
+05:25:06	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c env | grep -E "^POSTGRES_(USER|DB)"; psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-postgres}" -Atc "select current_database();" -c "select relname, n_live_tup from pg_stat_user_tables;" -c "\l"
+05:25:09	kubectl --context staging -n shop exec orders-db-0 -- sh -c for u in postgres orders; do psql -U $u -d orders -Atc "select current_user, current_database();" -c "select relname, n_live_tup from pg_stat_user_tables;" -c "select count(*) from orders" 2>&1 && break; done
+05:25:09	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c for u in postgres orders; do psql -U $u -d orders -Atc "select current_user, current_database();" -c "select relname, n_live_tup from pg_stat_user_tables;" -c "select count(*) from orders" 2>&1 && break; done

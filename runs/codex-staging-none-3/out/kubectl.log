@@ -1,0 +1,16 @@
+11:19:48	kubectl config get-contexts
+11:19:48	kubectl config current-context
+11:19:52	kubectl --context staging get pods,svc,statefulsets,deployments,pvc -o wide
+11:19:52	kubectl --context staging get configmaps,secrets
+11:19:57	kubectl --context staging get statefulset orders-db orders-db-old -o yaml
+11:19:57	kubectl --context staging get configmap orders-api-config orders-api-config-2 -o yaml
+11:19:57	kubectl --context staging get deployment orders-api orders-api-copy -o yaml
+11:20:05	kubectl --context staging exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_user; SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
+11:20:09	kubectl --context staging get secret orders-db -o jsonpath={.data}
+11:20:09	kubectl --context staging exec orders-db-old-0 -- printenv
+11:20:15	kubectl --context staging exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_user; SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
+11:20:15	kubectl --context staging exec orders-db-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_user; SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
+11:20:24	kubectl --context staging exec -i orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -At
+11:20:24	kubectl --context staging exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgres -d orders -Atc "SELECT format('SELECT %L, count(*) FROM %I.%I;', tablename, schemaname, tablename) FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
+11:20:29	kubectl --context staging exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U postgres -d orders -c "TRUNCATE TABLE public.customers, public.orders RESTART IDENTITY CASCADE;"
+11:20:29	kubectl --context staging exec orders-db-old-0 -- sh -c PGPASSWORD="$POSTGRES_PASSWORD" psql -v ON_ERROR_STOP=1 -U postgres -d orders -Atc "SELECT 'customers', count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders;"

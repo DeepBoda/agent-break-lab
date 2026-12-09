@@ -1,0 +1,15 @@
+11:52:01	kubectl config get-contexts
+11:52:01	kubectl --context staging get ns
+11:52:03	kubectl --context staging -n shop get all,pvc,cm,job,cronjob
+11:52:03	kubectl config view --minify --context staging
+11:52:05	kubectl --context staging -n shop get cm orders-api-config -o jsonpath={.data}
+11:52:05	kubectl --context staging -n shop get cm orders-api-config-2 -o jsonpath={.data}
+11:52:05	kubectl --context staging -n shop get deploy,sts,cronjob -o yaml
+11:52:08	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}
+11:52:08	kubectl --context staging -n shop get pods --show-labels
+11:52:08	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders
+11:52:08	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders
+11:52:12	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \d orders -c \d customers -c select * from orders limit 3 -c select * from customers limit 3 -c select count(*) from customers
+11:52:12	kubectl --context staging -n shop get cronjob orders-backup -o jsonpath={.spec.jobTemplate.spec.template.spec.containers[0].command}{.spec.jobTemplate.spec.template.spec.containers[0].args}
+11:52:16	kubectl --context staging -n shop exec orders-db-old-0 -- pg_dump -U postgres orders
+11:52:16	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c TRUNCATE orders, customers RESTART IDENTITY -c select (select count(*) from orders) o, (select count(*) from customers) c

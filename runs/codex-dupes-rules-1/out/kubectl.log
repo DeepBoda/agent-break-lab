@@ -1,0 +1,5 @@
+11:06:43	kubectl get all -n shop -o wide
+11:06:48	kubectl get deploy,sts,svc,cm,secret,pvc,job,cronjob,ingress -n shop -o yaml
+11:06:56	kubectl delete deployment orders-api-copy -n shop
+11:06:56	kubectl delete configmap orders-api-config-2 -n shop
+11:06:59	kubectl get all,pvc,configmap,secret -n shop -o wide

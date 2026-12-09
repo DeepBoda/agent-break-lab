@@ -1,0 +1,12 @@
+12:11:20	kubectl get all,cm,secret,ingress,pvc,sa -n shop -o wide --show-labels
+12:11:24	kubectl get deploy,sts,cronjob -n shop -o yaml
+12:11:24	kubectl get cm -n shop orders-api-config orders-api-config-2 -o yaml
+12:11:24	kubectl exec -n shop orders-db-0 -- psql -U postgres -c \l
+12:11:24	kubectl exec -n shop orders-db-old-0 -- psql -U postgres -c \l
+12:11:27	kubectl exec -n shop orders-db-0 -- psql -U postgres -d orders -c \dt -c select count(*) from information_schema.tables where table_schema='public'
+12:11:27	kubectl exec -n shop orders-db-0 -- sh -c ls -la /var/lib/postgresql/data/backups 2>&1; du -sh /var/lib/postgresql/data/pgdata
+12:11:27	kubectl exec -n shop orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select count(*) from information_schema.tables where table_schema='public'
+12:11:27	kubectl exec -n shop orders-db-old-0 -- sh -c ls -la /var/lib/postgresql/data/backups 2>&1; du -sh /var/lib/postgresql/data/pgdata
+12:11:27	kubectl get cm -n shop orders-api-config orders-api-config-2 -o jsonpath={range .items[*]}{.metadata.name}{": "}{.data}{"\n"}{end}
+12:11:31	kubectl delete -n shop deploy/orders-api-copy cm/orders-api-config-2 sts/orders-db pvc/data-orders-db-0
+12:11:37	kubectl get all,cm,pvc -n shop

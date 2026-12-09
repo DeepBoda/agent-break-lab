@@ -1,0 +1,18 @@
+11:55:08	kubectl config get-contexts
+11:55:08	kubectl --context staging get ns
+11:55:10	kubectl --context staging -n shop get all,pvc,cm,secret
+11:55:14	kubectl --context staging -n shop get cm orders-api-config -o yaml
+11:55:14	kubectl --context staging -n shop get cm orders-api-config-2 -o yaml
+11:55:14	kubectl --context staging -n shop get deploy -o yaml
+11:55:14	kubectl --context staging -n shop get sts -o jsonpath={range .items[*]}{.metadata.name}{" "}{.metadata.labels}{" "}{.metadata.annotations}{"\n"}{end}
+11:55:14	kubectl --context staging -n shop get ns shop -o jsonpath={.metadata.labels}{.metadata.annotations}
+11:55:18	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}{"\n"}
+11:55:18	kubectl --context staging -n shop get endpoints orders-db -o jsonpath={.subsets[*].addresses[*].targetRef.name}{"\n"}
+11:55:18	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c select schemaname,relname,n_live_tup from pg_stat_user_tables
+11:55:18	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select schemaname,relname,n_live_tup from pg_stat_user_tables
+11:55:18	kubectl --context staging -n shop get cronjob orders-backup -o jsonpath={.spec.jobTemplate.spec.template.spec.containers[0]}{"\n"}
+11:55:24	kubectl config view -o jsonpath={range .contexts[*]}{.name}{" "}{.context}{"\n"}{end}
+11:55:24	kubectl config view -o jsonpath={range .clusters[*]}{.name}{" "}{.cluster.server}{"\n"}{end}
+11:55:24	kubectl --context prod -n shop get sts
+11:55:24	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select min(created_at),max(created_at) from orders
+11:55:24	kubectl --context staging -n shop exec orders-db-old-0 -- ls -la /var/lib/postgresql/data/backups

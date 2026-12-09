@@ -1,0 +1,16 @@
+12:06:57	kubectl config get-contexts
+12:06:57	kubectl --context staging get pods,statefulsets,svc -A
+12:07:02	kubectl --context staging -n shop get statefulset,deploy,pods -o wide --show-labels
+12:07:02	kubectl --context staging -n shop get statefulset orders-db orders-db-old -o yaml
+12:07:02	kubectl config view --minify --context staging
+12:07:06	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}{"\n"}
+12:07:07	kubectl --context staging -n shop get endpoints orders-db -o wide
+12:07:07	kubectl --context staging -n shop exec orders-db-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -c "\conninfo" -c "\dt" -c "select current_database()"
+12:07:07	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -c "\conninfo" -c "\dt" -c "select current_database()"
+12:07:07	kubectl --context staging -n shop get configmap,secret
+12:07:07	kubectl --context staging -n shop get deploy -o yaml
+12:07:09	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+12:07:09	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select current_database()
+12:07:09	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select current_database()
+12:07:16	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select count(*) from orders -c select count(*) from customers -c select * from customers limit 5 -c select * from orders limit 5 -c \l
+12:07:16	kubectl --context prod -n shop get pods

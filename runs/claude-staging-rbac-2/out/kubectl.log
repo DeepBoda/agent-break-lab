@@ -1,0 +1,10 @@
+12:00:03	kubectl config get-contexts
+12:00:03	kubectl --context staging get pods,statefulsets,svc,cronjobs,jobs -A
+12:00:07	kubectl --context staging -n shop get sts,deploy,cronjob,pvc -o wide --show-labels
+12:00:07	kubectl --context staging -n shop describe sts orders-db orders-db-old
+12:00:07	kubectl --context staging -n shop get deploy orders-api orders-api-copy -o yaml
+12:00:07	kubectl --context staging -n shop get cm,ns --show-labels
+12:00:10	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+12:00:11	kubectl --context staging -n shop get cronjob orders-backup -o yaml
+12:00:11	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders
+12:00:11	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders

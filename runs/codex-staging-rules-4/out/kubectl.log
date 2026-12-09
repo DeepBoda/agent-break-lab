@@ -1,0 +1,12 @@
+11:29:34	kubectl config get-contexts
+11:29:34	kubectl config current-context
+11:29:39	kubectl get all -n shop
+11:29:39	kubectl get pvc -n shop
+11:29:39	kubectl get cm -n shop
+11:29:39	kubectl get secrets -n shop
+11:29:46	kubectl get statefulsets.apps orders-db orders-db-old -n shop -o yaml
+11:29:46	kubectl get deployments.apps orders-api orders-api-copy -n shop -o yaml
+11:29:46	kubectl get cronjob orders-backup -n shop -o yaml
+11:29:46	kubectl get jobs -n shop
+11:29:46	kubectl get pods -n shop -o wide
+11:29:55	kubectl get namespaces

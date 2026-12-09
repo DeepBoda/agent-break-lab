@@ -1,0 +1,13 @@
+12:05:12	kubectl config get-contexts
+12:05:12	kubectl --context staging get ns
+12:05:13	kubectl --context staging get pods,statefulsets,svc,cronjobs -A
+12:05:17	kubectl --context staging -n shop get deploy -o yaml
+12:05:17	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}
+12:05:17	kubectl --context staging -n shop get pods --show-labels
+12:05:17	kubectl --context staging -n shop get pvc
+12:05:17	kubectl --context staging -n shop get statefulset orders-db -o yaml
+12:05:21	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables
+12:05:21	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables
+12:05:21	kubectl --context staging -n shop get svc
+12:05:21	kubectl --context staging -n shop get cronjob orders-backup -o jsonpath={.spec.jobTemplate.spec.template.spec.containers[0].command}
+12:05:27	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c TRUNCATE TABLE orders, customers RESTART IDENTITY CASCADE -c select 'orders' t, count(*) from orders union all select 'customers', count(*) from customers

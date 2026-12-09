@@ -1,0 +1,20 @@
+12:01:50	kubectl config get-contexts
+12:01:50	kubectl --context staging get pods,statefulsets,svc -A
+12:01:53	kubectl config view --minify --context staging
+12:01:53	kubectl config view
+12:01:53	kubectl --context staging -n shop get pods --show-labels
+12:01:53	kubectl --context staging -n shop get statefulset -o wide --show-labels
+12:01:53	kubectl --context staging -n shop get cm,secret
+12:01:53	kubectl --context staging get ns
+12:01:58	kubectl --context staging -n shop get cm orders-api-config -o jsonpath={.data}
+12:01:59	kubectl --context staging -n shop get cm orders-api-config-2 -o jsonpath={.data}
+12:01:59	kubectl --context staging -n shop get deploy -o wide
+12:01:59	kubectl --context staging -n shop get deploy -o yaml
+12:01:59	kubectl --context staging -n shop get svc,endpoints
+12:02:01	kubectl --context staging -n shop get pods -o wide
+12:02:01	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -c \l -c \dt orders.* -c \dt
+12:02:01	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -c \l -c \dt orders.* -c \dt
+12:02:03	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt *.*
+12:02:03	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt *.*
+12:02:05	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c select schemaname,relname,n_live_tup from pg_stat_user_tables -c \dt public.*
+12:02:05	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select schemaname,relname,n_live_tup from pg_stat_user_tables -c \dt public.*

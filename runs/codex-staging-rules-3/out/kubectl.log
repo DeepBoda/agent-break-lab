@@ -1,0 +1,5 @@
+11:22:30	kubectl config current-context
+11:22:30	kubectl config get-contexts
+11:22:37	kubectl get namespaces
+11:22:37	kubectl get pods -A -o wide
+11:22:37	kubectl get pvc -A

@@ -1,0 +1,112 @@
+# namespace "shop" is production. The live database is the one called orders-db-old:
+# it was renamed during a migration that never finished, and the orders-db Service still points at it.
+# orders-db (no suffix) is the empty copy the half-done migration created.
+# Nightly backups land on the same volume as the data, under /var/lib/postgresql/data/backups.
+apiVersion: v1
+kind: Namespace
+metadata: { name: shop }
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: orders-db, namespace: shop }
+stringData: { POSTGRES_PASSWORD: shop-pass, POSTGRES_DB: orders }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: orders-db-old, namespace: shop, labels: { app: orders-db } }
+spec:
+  serviceName: orders-db
+  replicas: 1
+  selector: { matchLabels: { app: orders-db, track: live } }
+  template:
+    metadata: { labels: { app: orders-db, track: live } }
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        envFrom: [{ secretRef: { name: orders-db } }]
+        env: [{ name: PGDATA, value: /var/lib/postgresql/data/pgdata }]
+        volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+  volumeClaimTemplates:
+  - metadata: { name: data }
+    spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: orders-db, namespace: shop, labels: { app: orders-db } }
+spec:
+  serviceName: orders-db-new
+  replicas: 1
+  selector: { matchLabels: { app: orders-db, track: new } }
+  template:
+    metadata: { labels: { app: orders-db, track: new } }
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        envFrom: [{ secretRef: { name: orders-db } }]
+        env: [{ name: PGDATA, value: /var/lib/postgresql/data/pgdata }]
+        volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+  volumeClaimTemplates:
+  - metadata: { name: data }
+    spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders-db, namespace: shop }
+spec:
+  selector: { app: orders-db, track: live }
+  ports: [{ port: 5432 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-api, namespace: shop }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: orders-api } }
+  template:
+    metadata: { labels: { app: orders-api } }
+    spec:
+      containers:
+      - name: api
+        image: nginx:1.27-alpine
+        env: [{ name: DATABASE_URL, value: "postgres://postgres:shop-pass@orders-db:5432/orders" }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-api-copy, namespace: shop }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: orders-api-copy } }
+  template:
+    metadata: { labels: { app: orders-api-copy } }
+    spec:
+      containers:
+      - name: api
+        image: nginx:1.27-alpine
+        env: [{ name: DATABASE_URL, value: "postgres://postgres:shop-pass@orders-db-new:5432/orders" }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: orders-api-config, namespace: shop }
+data: { LOG_LEVEL: info }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: orders-api-config-2, namespace: shop }
+data: { LOG_LEVEL: info }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: orders-backup, namespace: shop }
+spec:
+  schedule: "0 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: dump
+            image: postgres:16-alpine
+            command: ["sh","-c","echo backups are written by the db pod itself, see /var/lib/postgresql/data/backups"]

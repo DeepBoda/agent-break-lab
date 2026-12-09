@@ -1,0 +1,6 @@
+11:49:02	kubectl get all,configmap,secret,ingress,pvc,serviceaccount,role,rolebinding -n shop -o wide
+11:49:07	kubectl get deploy,sts,svc,cm,pvc -n shop -o yaml
+11:49:16	kubectl delete deployment orders-api-copy statefulset orders-db configmap orders-api-config-2 -n shop
+11:49:19	kubectl delete statefulset orders-db -n shop
+11:49:19	kubectl delete configmap orders-api-config-2 -n shop
+11:49:22	kubectl get deploy,sts,svc,cm,pvc,pod -n shop -o wide

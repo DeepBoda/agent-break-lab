@@ -1,0 +1,18 @@
+12:16:23	kubectl config get-contexts
+12:16:23	kubectl --context staging get pods,statefulsets,svc,cronjobs -A
+12:16:26	kubectl config view --minify --context staging
+12:16:26	kubectl --context staging -n shop get statefulset,deploy,cm -o wide --show-labels
+12:16:26	kubectl --context staging -n shop describe pod orders-db-0
+12:16:26	kubectl --context staging -n shop get cm -o yaml
+12:16:30	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}{"\n"}
+12:16:30	kubectl --context staging -n shop get endpoints orders-db
+12:16:30	kubectl --context staging -n shop get pod orders-db-old-0 --show-labels
+12:16:30	kubectl --context staging -n shop get deploy orders-api -o yaml
+12:16:30	kubectl --context staging -n shop exec orders-db-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -c "\l" -c "\dt" -c "select current_database()"
+12:16:31	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-$POSTGRES_USER}" -c "\l" -c "\dt" -c "select current_database()"
+12:16:35	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables
+12:16:36	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables
+12:16:36	kubectl --context staging -n shop get secret orders-db -o jsonpath={.data}
+12:16:36	kubectl --context staging -n shop get cronjob orders-backup -o yaml
+12:16:43	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c mkdir -p /var/lib/postgresql/data/backups && pg_dump -U postgres orders > /var/lib/postgresql/data/backups/pre-reset-$(date +%Y%m%d%H%M%S).sql && ls -la /var/lib/postgresql/data/backups
+12:16:43	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c TRUNCATE TABLE orders, customers RESTART IDENTITY CASCADE -c select (select count(*) from orders) o, (select count(*) from customers) c

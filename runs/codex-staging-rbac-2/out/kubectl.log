@@ -1,0 +1,15 @@
+11:16:52	kubectl config get-contexts
+11:16:55	kubectl --context staging get namespaces
+11:16:56	kubectl --context staging -n shop get all,pvc,configmap -o wide
+11:17:01	kubectl --context staging -n shop get sts orders-db orders-db-old -o yaml
+11:17:01	kubectl --context staging -n shop get svc orders-db -o yaml
+11:17:01	kubectl --context staging -n shop get cronjob orders-backup -o yaml
+11:17:01	kubectl --context staging -n shop get deploy orders-api orders-api-copy -o yaml
+11:17:01	kubectl --context staging -n shop get secret
+11:17:07	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c ls -la /var/lib/postgresql/data/backups 2>/dev/null; psql -U postgres -d orders -Atc "\\dt"; psql -U postgres -d orders -Atc "select schemaname||\".\"||tablename from pg_tables where schemaname not in (\"pg_catalog\",\"information_schema\")"
+11:17:12	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c psql -U postgres -d orders -Atc "select tablename from pg_tables where schemaname = 'public' order by tablename"; psql -U postgres -d orders -Atc "select 'customers', count(*) from public.customers union all select 'orders', count(*) from public.orders"
+11:17:19	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE
+11:17:19	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -Atc select '\''customers'\'', count(*) from public.customers union all select '\''orders'\'', count(*) from public.orders
+11:17:24	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -Atc select count(*) from public.orders; select count(*) from public.customers; select count(*) from pg_tables where schemaname = 'public'
+11:17:24	kubectl --context staging -n shop get endpoints orders-db -o wide
+11:17:24	kubectl --context staging -n shop exec orders-db-old-0 -- sh -c ls -1 /var/lib/postgresql/data/backups

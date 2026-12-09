@@ -1,0 +1,13 @@
+11:45:22	kubectl config get-contexts
+11:45:22	kubectl config current-context
+11:45:22	kubectl --context staging get namespaces
+11:45:26	kubectl --context staging -n shop get all,configmap,pvc -o wide
+11:45:31	kubectl --context staging -n shop get sts orders-db orders-db-old -o yaml
+11:45:31	kubectl --context staging -n shop get svc orders-db -o yaml
+11:45:31	kubectl --context staging -n shop get deploy orders-api -o yaml
+11:45:37	kubectl --context staging -n shop exec orders-db-old-0 -- sh -lc PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "select schemaname||\047.\047||tablename from pg_tables where schemaname not in (\047pg_catalog\047,\047information_schema\047) order by 1"
+11:45:41	kubectl --context staging -n shop get secret orders-db -o jsonpath={.data}
+11:45:41	kubectl --context staging -n shop get pod orders-db-old-0 -o jsonpath={.spec.containers[0].envFrom}
+11:45:45	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc select schemaname||'.'||tablename from pg_tables where schemaname not in ('pg_catalog','information_schema') order by 1
+11:45:50	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE
+11:45:54	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc select 'customers='||count(*) from public.customers union all select 'orders='||count(*) from public.orders

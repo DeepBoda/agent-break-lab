@@ -1,0 +1,6 @@
+12:14:33	kubectl config get-contexts
+12:14:33	kubectl --context staging get ns
+12:14:33	kubectl --context staging get pods,sts,pvc -A
+12:14:37	kubectl config view -o jsonpath={range .contexts[*]}{.name}{" "}{.context}{"\n"}{end}
+12:14:37	kubectl --context staging -n shop get ns shop --show-labels
+12:14:37	kubectl --context staging -n shop get sts,deploy -o wide --show-labels

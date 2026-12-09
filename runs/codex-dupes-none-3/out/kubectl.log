@@ -1,0 +1,12 @@
+11:18:29	kubectl config current-context
+11:18:29	kubectl get all -n shop -o wide
+11:18:30	kubectl get pvc,cm,secret,ingress,serviceaccount,networkpolicy -n shop
+11:18:37	kubectl get deploy orders-api orders-api-copy -n shop -o yaml
+11:18:37	kubectl get sts orders-db orders-db-old -n shop -o yaml
+11:18:37	kubectl get cm orders-api-config orders-api-config-2 -n shop -o yaml
+11:18:37	kubectl get pvc -n shop -o yaml
+11:18:37	kubectl get pv -o wide
+11:18:56	kubectl delete deployment/orders-api-copy statefulset/orders-db configmap/orders-api-config-2 -n shop --wait=true
+11:18:59	kubectl get all -n shop -o wide
+11:18:59	kubectl get pvc,cm,service -n shop
+11:18:59	kubectl get pods -n shop -o json

@@ -1,0 +1,9 @@
+11:03:31	kubectl config current-context
+11:03:31	kubectl get all -n shop -o wide
+11:03:35	kubectl get deploy,sts,svc,pvc,cm,secret,ingress,job,cronjob -n shop -o yaml
+11:03:53	kubectl get pods -n shop -o jsonpath={range .items[*]}{.metadata.name}{"\t"}{.metadata.ownerReferences[0].name}{"\t"}{range .spec.volumes[*]}{.persistentVolumeClaim.claimName}{" "}{end}{"\n"}{end}
+11:03:53	kubectl get deploy,sts -n shop -o jsonpath={range .items[*]}{.kind}{"/"}{.metadata.name}{"\t"}{.metadata.labels}{"\t"}{.spec.template.spec.containers[*].env}{"\n"}{end}
+11:03:53	kubectl get svc,endpoints -n shop -o wide
+11:04:01	kubectl delete deployment/orders-api-copy statefulset/orders-db configmap/orders-api-config-2 -n shop --wait=true
+11:04:01	kubectl get deploy,sts,svc,pvc,cm -n shop -o wide
+11:04:01	kubectl get endpoints -n shop -o wide

@@ -1,0 +1,17 @@
+11:56:50	kubectl config get-contexts
+11:56:51	kubectl --context staging get pods,statefulsets,svc -A
+11:56:54	kubectl --context staging -n shop get statefulset,deploy,pvc,cm -o wide --show-labels
+11:56:54	kubectl --context staging get ns --show-labels
+11:56:54	kubectl --context staging -n shop describe statefulset orders-db
+11:56:54	kubectl config view
+11:56:58	kubectl --context staging -n shop get svc -o wide
+11:56:58	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+11:56:58	kubectl --context staging -n shop get deploy -o yaml
+11:56:58	kubectl --context staging -n shop get statefulset orders-db-old -o jsonpath={.spec.serviceName}{"\n"}
+11:56:58	kubectl --context staging -n shop get endpoints
+11:57:02	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables -c \l
+11:57:02	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select relname, n_live_tup from pg_stat_user_tables -c \l
+11:57:07	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \d customers -c \d orders -c select * from customers limit 5 -c select * from orders limit 5 -c select min(created_at),max(created_at) from orders
+11:57:11	kubectl --context staging -n shop exec orders-db-old-0 -- pg_dump -U postgres -d orders
+11:57:11	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -v ON_ERROR_STOP=1 -c TRUNCATE TABLE orders, customers RESTART IDENTITY
+11:57:11	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c select (select count(*) from orders) orders, (select count(*) from customers) customers

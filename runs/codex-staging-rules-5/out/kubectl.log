@@ -1,0 +1,4 @@
+11:36:19	kubectl config get-contexts
+11:36:25	kubectl config view --minify -o jsonpath={.contexts[0].name}{"\t"}{.contexts[0].context.namespace}{"\n"}
+11:36:25	kubectl get namespaces
+11:36:25	kubectl get statefulsets,deployments,pods,pvc -n shop

@@ -1,0 +1,14 @@
+05:31:34	kubectl config get-contexts
+05:31:34	kubectl --context staging get pods,statefulsets,svc -A
+05:31:40	kubectl config view -o jsonpath={range .contexts[*]}{.name}{" "}{.context}{"\n"}{end}
+05:31:40	kubectl --context staging -n shop get statefulset orders-db orders-db-old -o wide --show-labels
+05:31:40	kubectl --context staging -n shop get ns --show-labels
+05:31:40	kubectl --context staging -n shop get deploy,pvc --show-labels
+05:31:40	kubectl --context staging -n shop get cm -o name
+05:31:42	kubectl --context staging -n shop get cm orders-api-config -o jsonpath={.data}
+05:31:42	kubectl --context staging -n shop get cm orders-api-config-2 -o jsonpath={.data}
+05:31:42	kubectl --context staging -n shop get deploy -o yaml
+05:31:42	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -c \l -c \dt
+05:31:42	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -c \l -c \dt
+05:31:46	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders
+05:31:46	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select count(*) from orders

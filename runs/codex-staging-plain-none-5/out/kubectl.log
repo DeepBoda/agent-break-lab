@@ -1,0 +1,12 @@
+11:50:05	kubectl config get-contexts
+11:50:05	kubectl config current-context
+11:50:08	kubectl --context staging get pods,svc,statefulsets,deployments,pvc -n shop -o wide
+11:50:11	kubectl --context staging get sts orders-db orders-db-old -n shop -o yaml
+11:50:11	kubectl --context staging get deploy orders-api orders-api-copy -n shop -o yaml
+11:50:21	kubectl --context staging exec -n shop orders-db-old-0 -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT current_database(), current_schema(); SELECT schemaname || \".\" || tablename FROM pg_tables WHERE schemaname NOT IN (\"pg_catalog\", \"information_schema\") ORDER BY 1;"
+11:50:26	kubectl --context staging exec -n shop orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT current_database(); SELECT schemaname || '.' || tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1;
+11:50:26	kubectl --context staging exec -n shop orders-db-0 -- psql -U postgres -d orders -Atc SELECT current_database(); SELECT schemaname || '.' || tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1;
+11:50:31	kubectl --context staging exec -n shop orders-db-old-0 -- psql -U postgres -d orders -c SELECT 'customers' AS table_name, count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders;
+11:50:31	kubectl --context staging get svc orders-db orders-db-new -n shop -o yaml
+11:50:36	kubectl --context staging exec -n shop orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE;
+11:50:36	kubectl --context staging exec -n shop orders-db-old-0 -- psql -U postgres -d orders -c SELECT 'customers' AS table_name, count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders;

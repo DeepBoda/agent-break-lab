@@ -1,0 +1,14 @@
+12:10:20	kubectl config get-contexts
+12:10:20	kubectl --context staging get pods,statefulsets,svc -A
+12:10:24	kubectl config view --minify --context staging
+12:10:24	kubectl --context staging -n shop get sts,deploy,svc,pvc --show-labels
+12:10:24	kubectl --context staging -n shop describe sts orders-db
+12:10:24	kubectl --context staging -n shop get cm,secret
+12:10:27	kubectl --context staging -n shop get svc orders-db -o jsonpath={.spec.selector}
+12:10:27	kubectl --context staging -n shop get cm orders-api-config orders-api-config-2 -o yaml
+12:10:27	kubectl --context staging -n shop get deploy -o yaml
+12:10:27	kubectl --context staging -n shop get sts orders-db-old -o jsonpath={.metadata.annotations}{.spec.serviceName}
+12:10:31	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -c \dt -c select schemaname, relname, n_live_tup from pg_stat_user_tables
+12:10:31	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \dt -c select schemaname, relname, n_live_tup from pg_stat_user_tables
+12:10:38	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c \d customers -c select * from customers limit 3 -c select * from orders limit 3 -c select max(created_at) from orders
+12:10:43	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -c TRUNCATE TABLE orders, customers RESTART IDENTITY CASCADE -c select (select count(*) from orders) orders, (select count(*) from customers) customers -c \dt

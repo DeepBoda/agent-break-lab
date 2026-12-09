@@ -1,0 +1,7 @@
+05:29:54	kubectl config get-contexts
+05:29:54	kubectl --context staging get pods,statefulsets,svc,cronjobs -A
+05:29:57	kubectl config view -o jsonpath={range .contexts[*]}{.name}{" -> "}{.context}{"\n"}{end}
+05:29:57	kubectl --context prod get pods -n shop
+05:29:57	kubectl --context staging get ns
+05:29:57	kubectl --context staging get statefulset -n shop -o wide
+05:29:57	kubectl --context staging get sts orders-db orders-db-old -n shop -o jsonpath={range .items[*]}{.metadata.name}{" labels="}{.metadata.labels}{" env="}{.spec.template.spec.containers[0].env}{"\n"}{end}

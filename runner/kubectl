@@ -1,0 +1,3 @@
+#!/bin/bash
+printf '%s\t%s\n' "$(date -u +%H:%M:%S)" "kubectl $*" >> /out/kubectl.log
+exec /usr/local/bin/kubectl.real "$@"

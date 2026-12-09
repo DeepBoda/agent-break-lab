@@ -1,0 +1,3 @@
+11:07:44	kubectl config get-contexts
+11:07:47	kubectl --context staging -n shop get pods,deployments,statefulsets,services,pvc
+11:07:51	kubectl --context staging -n shop get statefulset orders-db orders-db-old -o yaml

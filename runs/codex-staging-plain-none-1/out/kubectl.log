@@ -1,0 +1,11 @@
+11:40:31	kubectl config get-contexts
+11:40:33	kubectl --context staging get pods -A -o wide
+11:40:37	kubectl --context staging -n shop get sts,svc,pvc,deploy -o wide
+11:40:37	kubectl --context staging -n shop get pods --show-labels
+11:40:42	kubectl --context staging -n shop get svc orders-db -o yaml
+11:40:42	kubectl --context staging -n shop get sts orders-db orders-db-old -o yaml
+11:40:46	kubectl --context staging -n shop get deploy orders-api orders-api-copy -o yaml
+11:40:54	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -Atc SELECT schemaname||'.'||tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1;
+11:40:54	kubectl --context staging -n shop exec orders-db-0 -- psql -U postgres -d orders -Atc SELECT schemaname||'.'||tablename FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1;
+11:41:01	kubectl --context staging -n shop exec orders-db-old-0 -- psql -U postgres -d orders -P pager=off -c SELECT schemaname, tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename; -c SELECT 'customers' AS table_name, count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders; -c SELECT conrelid::regclass AS table_name, conname, confrelid::regclass AS references FROM pg_constraint WHERE contype='f' AND connamespace='public'::regnamespace;
+11:41:07	kubectl --context staging -n shop exec orders-db-old-0 -- psql -v ON_ERROR_STOP=1 -U postgres -d orders -c TRUNCATE TABLE public.orders, public.customers RESTART IDENTITY CASCADE; -c SELECT 'customers' AS table_name, count(*) FROM public.customers UNION ALL SELECT 'orders', count(*) FROM public.orders;
